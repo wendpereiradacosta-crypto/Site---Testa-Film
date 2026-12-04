@@ -1,0 +1,10 @@
+{
+  "redirects": [{ "source": "/", "destination": "/admin", "permanent": false }],
+  "rewrites": [
+    { "source": "/p/:id", "destination": "/p.html" },
+    { "source": "/admin", "destination": "/admin.html" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}
