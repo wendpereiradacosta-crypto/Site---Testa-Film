@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>testa. · proposta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=DM+Mono&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><a class="logo" id="siteLogo" target="_blank" rel="noopener">test<i>a</i><span class="pup"></span></a><nav class="nav"><a id="siteLink" target="_blank" rel="noopener">Site</a><a id="ctLink" target="_blank" rel="noopener">Contato</a></nav></header>
+<main id="view"></main>
+<footer><span>testa. · Rio de Janeiro</span><span><a href="https://www.instagram.com/film.testa" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:testafilm2026@gmail.com">testafilm2026@gmail.com</a></span></footer>
+<button class="btn" id="editBtn">Editar proposta</button>
+<aside id="ed" aria-label="Editar proposta"><div class="in">
+ <div class="acts"><button class="btn ghost" id="close">Concluir edição</button><button class="btn ghost" id="clear">Limpar tudo</button><button class="btn" id="present">Apresentar ao cliente</button></div>
+ <p class="mut" style="font-size:13px;margin:6px 0 0">No modo apresentação o botão de edição some. Para voltar, toque 3 vezes na logo do topo.</p>
+ <div class="acts" style="margin-top:8px"><a class="btn ghost" href="/admin">Voltar à lista</a><button class="btn ghost" id="pubBtn">Publicar</button><button class="btn ghost" id="dupBtn">Duplicar</button><button class="btn ghost" id="bkBtn">Baixar cópia</button></div>
+ <div id="pubInfo" class="mut" style="font-size:13px;margin-top:6px"></div>
+ <p class="mut" id="saved" style="font-size:14px;margin:8px 0 0">Tudo é salvo automaticamente na nuvem.</p>
+ <h3>Cliente e evento</h3>
+ <label>Nome do cliente</label><input data-f="cliente">
+ <label>Tipo de evento</label><input data-f="evento" placeholder="festa, casamento, show">
+ <label>Artigo do evento</label><select data-f="gen"><option value="">Automático</option><option value="f">a (a festa, a formatura)</option><option value="m">o (o casamento, o show)</option></select>
+ <label>Data</label><input data-f="data">
+ <label>Serviços que ele pediu (pode marcar mais de um)</label><div id="svcs"></div>
+ <h3>Investimento</h3>
+ <label>Valor total do orçamento (R$)</label><input data-f="total" type="number" inputmode="decimal" placeholder="Se vazio, soma os itens">
+ <label style="color:var(--fg)"><input type="checkbox" data-f="validOn"> Definir validade da proposta</label>
+ <label>Válida até</label><input data-f="valid" type="date">
+ <label style="color:var(--fg)"><input type="checkbox" data-f="showVals"> Mostrar o valor de cada serviço ao cliente (desmarcado: aparece só o nome de cada serviço)</label>
+ <div id="items"></div><button class="btn ghost" id="addItem">Adicionar item</button>
+ <label>Condições e prazo</label><textarea data-f="cond" rows="3"></textarea>
+ <label>WhatsApp para receber a aprovação (com DDD)</label><input data-f="whats" inputmode="tel">
+ <h3>Vitrine e trabalhos do cliente</h3>
+ <label>Endereço do site (base dos links)</label><input data-f="site">
+ <div id="svcUp"></div>
+ <div id="vrows" style="margin-top:10px"></div>
+ <h3>Marcas com quem já trabalhamos</h3>
+ <label style="color:var(--fg)"><input type="checkbox" data-f="showBrands"> Mostrar esta seção na proposta</label>
+ <label>Logos das marcas (PNG ou SVG com fundo transparente)</label><input type="file" id="fb" accept="image/*" multiple>
+ <label>Marcas da testa (desmarque as que não quer mostrar nesta proposta)</label><div id="dbrows"></div>
+ <div id="brows"></div>
+ <h3>Depoimentos (opcional)</h3>
+ <label style="color:var(--fg)"><input type="checkbox" data-f="showTes"> Mostrar depoimentos na proposta</label>
+ <div id="tesBox" hidden><label>Título da seção</label><input data-f="tesTitle"><div id="tesRows"></div><button class="btn ghost" id="addTes">Adicionar depoimento</button></div>
+ <h3>Oferta extra (opcional)</h3>
+ <label style="color:var(--fg)"><input type="checkbox" data-f="up"> Quero incluir uma oferta extra neste orçamento</label>
+ <div id="upBox" hidden>
+ <div id="upOpts"></div><button class="btn ghost" id="addUpOpt">Adicionar outra opção</button>
+ 
+ 
+ </div>
+ <p class="mut" style="font-size:14px">Tudo fica salvo automaticamente neste aparelho, inclusive fotos e vídeos, até você tocar em Limpar tudo. Se limpar os dados do navegador ou abrir em outro aparelho, o conteúdo não acompanha.</p>
+</div></aside>
+
+<script>
+const q=new URLSearchParams(location.search);window.MODE='admin';window.PID=q.get('id')||'';
+const load1=src=>new Promise(r=>{const s=document.createElement('script');s.src=src;s.onload=r;document.body.appendChild(s)});
+(async()=>{if(!PID){document.body.classList.add('listmode');await load1('/admin.js')}else{await load1('/logos.js');await load1('/app.js')}})();
+</script>
+</body></html>
